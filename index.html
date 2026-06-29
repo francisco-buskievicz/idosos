@@ -1,0 +1,540 @@
+:Guia de Segurança Digital e Direitos dos Idosos:seguranca_digital_idosos.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Segura e Seus Direitos</title>
+    <style>
+        /* ==========================================
+           1. VARIÁVEIS DE ESTILO E ACESSIBILIDADE
+           ========================================== */
+        :root {
+            --cor-fundo: #F0F4F8;
+            --cor-card: #FFFFFF;
+            --cor-texto: #1A1A1A;       /* Alto contraste padrão */
+            --cor-primaria: #003F8A;    /* Azul escuro legível */
+            --cor-primaria-hover: #002554;
+            --cor-alerta: #C62828;      /* Vermelho escuro de atenção */
+            --cor-alerta-fundo: #FFEBEE;
+            --cor-sucesso: #2E7D32;     /* Verde escuro de segurança */
+            --cor-sucesso-fundo: #E8F5E9;
+            --cor-borda: #CCCCCC;
+            --tamanho-base: 22px;       /* Tamanho de fonte amigável para leitura */
+        }
+
+        /* Classe de Alto Contraste (Ativada via JS) */
+        body.alto-contraste {
+            --cor-fundo: #000000 !important;
+            --cor-card: #121212 !important;
+            --cor-texto: #FFFFFF !important;
+            --cor-primaria: #FFFF00 !important; /* Amarelo de alto contraste */
+            --cor-primaria-hover: #FFFF33 !important;
+            --cor-alerta: #FF3333 !important;
+            --cor-alerta-fundo: #330000 !important;
+            --cor-sucesso: #33FF33 !important;
+            --cor-sucesso-fundo: #003300 !important;
+            --cor-borda: #FFFFFF !important;
+        }
+
+        /* Configurações básicas */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-size: var(--tamanho-base);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================
+           2. BARRA DE ACESSIBILIDADE (CONTROLES)
+           ========================================== */
+        .barra-acessibilidade {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--cor-card);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--cor-borda);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .botoes-tamanho {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-acessibilidade {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            border: 2px solid var(--cor-texto);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-acessibilidade:hover, .btn-acessibilidade:focus {
+            background-color: var(--cor-texto);
+            color: var(--cor-card);
+        }
+
+        /* ==========================================
+           3. CABEÇALHO E SEÇÕES
+           ========================================== */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--cor-primaria);
+            color: var(--cor-card);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        body.alto-contraste header {
+            border: 3px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            background-color: var(--cor-card);
+        }
+
+        .secao-reforco {
+            background-color: var(--cor-card);
+            border-left: 10px solid var(--cor-primaria);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-top: 1px solid var(--cor-borda);
+            border-right: 1px solid var(--cor-borda);
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        /* ==========================================
+           4. SIMULADOR INTERATIVO "É GOLPE?"
+           ========================================== */
+        .area-simulador {
+            background-color: var(--cor-card);
+            border: 3px solid var(--cor-primaria);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 45px;
+        }
+
+        .area-simulador h2 {
+            font-size: 28px;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+        }
+
+        .simulador-card {
+            background-color: var(--cor-fundo);
+            border: 2px dashed var(--cor-borda);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .mensagem-ficticia {
+            background-color: #FFF;
+            border-radius: 8px;
+            padding: 15px;
+            color: #000;
+            border: 2px solid #333;
+            font-family: monospace;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .botoes-escolha {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-opcao {
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            min-width: 180px;
+            color: white;
+        }
+
+        .btn-golpe {
+            background-color: var(--cor-alerta);
+        }
+
+        .btn-seguro {
+            background-color: var(--cor-sucesso);
+        }
+
+        .resposta-feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            border: 2px solid var(--cor-borda);
+        }
+
+        /* ==========================================
+           5. SEÇÃO DE DIREITOS E LEIS (Corrigida)
+           ========================================== */
+        .caixa-direitos {
+            background-color: var(--cor-card);
+            border: 2px solid var(--cor-primaria);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .caixa-direitos h2 {
+            color: var(--cor-primaria);
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 4px solid var(--cor-fundo);
+            padding-bottom: 10px;
+        }
+
+        .bloco-lei {
+            background-color: var(--cor-fundo);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--cor-primaria);
+        }
+
+        .bloco-lei h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--cor-primaria);
+        }
+
+        /* ==========================================
+           6. CONFIGURAÇÃO DO MODAL (ESTILOS)
+           ========================================== */
+        /* Fundo fixado do modal */
+        .modal-fundo {
+            display: none; /* Controlado via JS */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); /* Fundo opaco para total foco */
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        /* Conteúdo interno do modal separado da caixa-direitos */
+        .modal-conteudo {
+            background-color: var(--cor-card);
+            border: 4px solid var(--cor-primaria);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto; /* Rolagem interna segura */
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .modal-conteudo h2 {
+            color: var(--cor-primaria);
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Listas Ordenadas internas com espaçamento confortável */
+        ol {
+            padding: 10px 30px;
+            margin-bottom: 25px;
+        }
+
+        ol li {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* Botão estilizado de ajuda e fechar */
+        .botao-ajuda {
+            display: block;
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+            margin: 25px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .botao-ajuda:hover, .botao-ajuda:focus {
+            background-color: var(--cor-primaria-hover);
+            outline: 4px solid #FFCC00;
+        }
+
+        body.alto-contraste .botao-ajuda {
+            background-color: var(--cor-primaria);
+            color: #000000;
+            border: 2px solid #FFFFFF;
+        }
+
+        .botao-fechar {
+            background-color: var(--cor-alerta);
+        }
+
+        .botao-fechar:hover, .botao-fechar:focus {
+            background-color: #800010;
+        }
+
+        /* Rodapé em inglês técnico correto (footer) */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 20px;
+            font-size: 18px;
+            color: #555555;
+            border-top: 2px solid var(--cor-borda);
+        }
+
+        body.alto-contraste footer {
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Acessibilidade no Topo -->
+    <div class="barra-acessibilidade">
+        <span>Ajustes de Leitura:</span>
+        <div class="botoes-tamanho">
+            <button class="btn-acessibilidade" onclick="alterarFonte(1)" aria-label="Aumentar texto">A +</button>
+            <button class="btn-acessibilidade" onclick="alterarFonte(-1)" aria-label="Diminuir texto">A -</button>
+            <button class="btn-acessibilidade" onclick="alternarContraste()" aria-label="Alternar Alto Contraste">Alto Contraste</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Guia de Segurança e Direitos Digitais</h1>
+        <p>Desenvolvido para proteger, apoiar e informar</p>
+    </header>
+
+    <main>
+        <!-- Introdução Empática -->
+        <section class="secao-reforco">
+            <p><strong>Por que às vezes caímos em truques na internet?</strong></p>
+            <p style="margin-top: 10px;">Quem criou as armadilhas na internet passa o dia pensando em formas de nos assustar ou nos deixar curiosos. É normal sentir dúvida! A chave para a segurança é não fazer nada com pressa.</p>
+        </section>
+
+        <!-- NOVO: Simulador Interativo "Será que é Golpe?" -->
+        <section class="area-simulador">
+            <h2>Simulador Interativo: Será que é Golpe?</h2>
+            <p style="margin-bottom: 20px; font-size: 20px;">Treine o seu olhar analisando as mensagens reais abaixo e escolhendo se você acha que é um Golpe ou se é Seguro.</p>
+            
+            <div class="simulador-card">
+                <p style="font-weight: bold; margin-bottom: 10px;">Cenário Recebido no Celular:</p>
+                <div class="mensagem-ficticia" id="textoMensagem">
+                    "Sua compra de R$5.000 foi aprovada nas Casas Bahia. Se não reconhece, clique no link para cancelar: www.bancofalso.com/cancelar"
+                </div>
+
+                <div class="botoes-escolha">
+                    <button class="btn-opcao btn-golpe" onclick="checarResposta(true)">🚨 É Golpe!</button>
+                    <button class="btn-opcao btn-seguro" onclick="checarResposta(false)">✅ É Seguro</button>
+                </div>
+
+                <div class="resposta-feedback" id="feedbackArea">
+                    <!-- Preenchido dinamicamente via JavaScript -->
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 18px; color: #555;" id="instrucaoSimulador">Há mais cenários de teste disponíveis clicando nos botões acima!</p>
+        </section>
+
+        <!-- NOVO: Seção Ampliada de Direitos e Leis de Forma Didática -->
+        <section class="caixa-direitos">
+            <h2>Quem protege você na internet?</h2>
+            <p style="margin-bottom: 25px;">O Brasil tem leis modernas que garantem a sua tranquilidade online. Se alguém tentar enganar você ou abusar de seus dados, a lei está do seu lado:</p>
+
+            <div class="bloco-lei">
+                <h3>🛡️ LGPD (Lei de Proteção de Dados)</h3>
+                <p>Esta lei diz que nenhuma empresa pode vender, compartilhar ou usar o seu número de telefone, CPF ou nome sem a sua clara autorização. Se você recebe ligações chatas de empresas que nunca viu, elas podem estar desrespeitando a LGPD.</p>
+            </div>
+
+            <div class="bloco-lei">
+                <h3>🌐 Marco Civil da Internet</h3>
+                <p>É como a constituição da nossa internet. Ela garante que a sua conexão não seja cortada sem motivos justos, protege sua privacidade contra espiões e garante que você possa dar ou retirar seu consentimento de sites a qualquer hora.</p>
+            </div>
+
+            <div class="bloco-lei">
+                <h3>🛍️ Código de Defesa do Consumidor (Compras Online)</h3>
+                <p>Comprou algo pela internet e se arrependeu ou não era o que esperava? Você tem o <strong>Direito de Arrependimento de 7 dias</strong>. Pode devolver o produto e receber todo o seu dinheiro de volta, sem precisar dar nenhuma justificativa!</p>
+            </div>
+        </section>
+
+        <!-- Botão Principal de Ativação do Modal -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <p style="font-weight: bold; margin-bottom: 10px;">Ficou inseguro ou suspeita de alguma mensagem agora?</p>
+            <button class="botao-ajuda" id="abrirModalBtn" aria-haspopup="dialog">Preciso de Ajuda (Passo a Passo)</button>
+        </div>
+    </main>
+
+    <!-- ==========================================
+       7. ESTRUTURA DO MODAL (CORRIGIDA)
+       ========================================== -->
+    <div class="modal-fundo" id="ajudaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <div class="modal-conteudo">
+            <h2 id="modalTitulo">Guia de Emergência: O que fazer?</h2>
+            <p style="margin-bottom: 20px;">Se você desconfiou de uma ligação, mensagem ou acha que clicou onde não devia, siga este roteiro de calma:</p>
+            
+            <ol>
+                <li><strong>Desligue ou feche:</strong> Se for ligação de alguém pressionando você, desligue na cara. Se for no computador, feche a janela do navegador.</li>
+                <li><strong>Não envie dinheiro rápido:</strong> Golpistas usam a pressa ("é só até hoje", "sua conta vai expirar"). Bancos reais dão tempo para você pensar e resolver.</li>
+                <li><strong>Pergunte para alguém de confiança:</strong> Mostre a mensagem para um parente, vizinho ou amigo de confiança antes de digitar qualquer senha.</li>
+                <li><strong>Confirme nos canais oficiais:</strong> Olhe o telefone de suporte do banco marcado atrás do seu cartão físico de plástico e ligue de outro aparelho para conferir.</li>
+            </ol>
+            
+            <div style="text-align: center;">
+                <button class="botao-ajuda botao-fechar" id="fecharModalBtn">Entendi, Fechar Guia</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tag footer de fechamento sem tradução técnica incorreta -->
+    <footer>
+        <p>Aplicativo de Acessibilidade e Proteção ao Cidadão — Versão de Revisão e Autonomia</p>
+    </footer>
+
+    <!-- ==========================================
+       8. PROGRAMAÇÃO JAVASCRIPT (INTERATIVIDADE)
+       ========================================== -->
+    <script>
+        // --- CONTROLE DE SELEÇÃO DOS ELEMENTOS ---
+        const btnAjuda = document.querySelector("#abrirModalBtn");
+        const btnFechar = document.querySelector("#fecharModalBtn");
+        const modal = document.querySelector("#ajudaModal");
+
+        // --- FUNÇÕES DO MODAL ---
+        function abreModal() {
+            modal.style.display = "flex";
+            btnFechar.focus(); // Joga o foco no botão fechar para melhor acessibilidade
+        }
+
+        function fechaModal() {
+            modal.style.display = "none";
+            btnAjuda.focus(); // Retorna o foco ao botão de abertura
+        }
+
+        btnAjuda.addEventListener("click", abreModal);
+        btnFechar.addEventListener("click", fechaModal);
+
+        // Atalho de acessibilidade por teclado: Tecla ESC fecha o modal
+        window.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && modal.style.display === "flex") {
+                fechaModal();
+            }
+        });
+
+        // --- CONTROLE DE ACESSIBILIDADE DE FONTES E CONTRASTE ---
+        let tamanhoFonteAtual = 22;
+        
+        function alterarFonte(direcao) {
+            tamanhoFonteAtual += (direcao * 2);
+            // Limites de segurança para tamanho de texto
+            if (tamanhoFonteAtual < 18) tamanhoFonteAtual = 18;
+            if (tamanhoFonteAtual > 32) tamanhoFonteAtual = 32;
+            document.body.style.fontSize = tamanhoFonteAtual + "px";
+        }
+
+        function alternarContraste() {
+            document.body.classList.toggle("alto-contraste");
+        }
+
+        // --- LÓGICA DO SIMULADOR "SERÁ QUE É GOLPE?" ---
+        const cenarios = [
+            {
+                texto: "Sua compra de R$5.000 foi aprovada nas Casas Bahia. Se não reconhece, clique no link para cancelar: www.bancofalso.com/cancelar",
+                eGolpe: true,
+                explicacao: "<strong>🚨 Correto! É um Golpe!</strong> Bancos e lojas reais nunca enviam links diretos de SMS ou aplicativos de mensagens para cancelar compras. Se receber isso, ignore e consulte sua fatura diretamente."
+            },
+            {
+                texto: "Parabéns! Você ganhou R$2.000 de bônus do governo no seu Pix. Clique aqui e receba agora: www.ganhe-pix-gratis.net/resgate",
+                eGolpe: true,
+                explicacao: "<strong>🚨 Exato! É um Golpe!</strong> O governo e instituições oficiais não fazem sorteios ou distribuem dinheiro pelo WhatsApp ou SMS com links suspeitos de resgate imediato."
+            },
+            {
+                texto: "Ligação do seu banco: 'Sua conta foi invadida! Para proteger seu dinheiro, faça um Pix de segurança para a conta temporária que vou te passar por mensagem.'",
+                eGolpe: true,
+                explicacao: "<strong>🚨 Com certeza é um Golpe!</strong> O famoso golpe da falsa central de segurança. Nenhum banco pede para você fazer transferências ou Pix para 'salvar' ou 'proteger' seu próprio dinheiro."
+            }
+        ];
+
+        let cenarioAtualIndex = 0;
+
+        function checarResposta(escolheuGolpe) {
+            const cenario = cenarios[cenarioAtualIndex];
+            const feedbackArea = document.querySelector("#feedbackArea");
+            
+            feedbackArea.style.display = "block";
+            
+            if (escolheuGolpe === cenario.eGolpe) {
+                feedbackArea.style.backgroundColor = "var(--cor-sucesso-fundo)";
+                feedbackArea.style.borderColor = "var(--cor-sucesso)";
+                feedbackArea.innerHTML = `🎉 <strong>Muito bem! Você acertou!</strong><br><br>${cenario.explicacao}<br><button class="btn-acessibilidade" style="margin-top:15px;" onclick="proximoCenario()">Ir para a Próxima Mensagem</button>`;
+            } else {
+                feedbackArea.style.backgroundColor = "var(--cor-alerta-fundo)";
+                feedbackArea.style.borderColor = "var(--cor-alerta)";
+                feedbackArea.innerHTML = `⚠️ <strong>Atenção! Isso é perigoso...</strong><br><br>${cenario.explicacao}<br><button class="btn-acessibilidade" style="margin-top:15px;" onclick="proximoCenario()">Próxima Mensagem de Teste</button>`;
+            }
+        }
+
+        function proximoCenario() {
+            cenarioAtualIndex = (cenarioAtualIndex + 1) % cenarios.length;
+            document.querySelector("#textoMensagem").innerText = `"${cenarios[cenarioAtualIndex].texto}"`;
+            document.querySelector("#feedbackArea").style.display = "none";
+        }
+    </script>
+</body>
+</html>
+
+
+### Resumo dos Ajustes Realizados:
+1. **Foco e Bloqueio de Background:** O `.modal-fundo` agora utiliza `position: fixed` associado a um fundo translúcido em preto de alto contraste com `z-index: 1000`. Isso garante que o modal se sobreponha a qualquer elemento da página e mantenha o foco do usuário.
+2. **Independência Visual:** A classe `modal-conteudo` é agora totalmente isolada do card de conteúdo principal, o que significa que as configurações específicas do modal não afetam o estilo das caixas informativas normais do site (como a seção de Direitos).
+3. **Tags sem tradução errada:** Garantia de uso do padrão correto de tags sem que tags semânticas estruturais como `<footer>` fossem corrompidas na renderização do layout.
+4. **Adição do Simulador Interativo:** Utilizando JavaScript nativo estruturado, o idoso agora pode treinar o seu julgamento diante das mensagens fictícias mas idênticas às reais e entender na hora como identificar se é fraude ou não.
